@@ -11,9 +11,12 @@ import { WorkspaceProvider } from "@/features/workspace/WorkspaceProvider";
 import { AppShell } from "@/features/shell/AppShell";
 import HomePage from "@/features/home/HomePage";
 import EmptyScreenPage from "@/features/empty/EmptyScreenPage";
-import { EMPTY_SCREENS, EmptyScreenKey } from "@/features/empty/emptyScreens";
+import type { EmptyScreenKey } from "@/features/empty/emptyScreens";
+import TemplatesPage from "@/features/templates/TemplatesPage";
+import TemplatePreviewPage from "@/features/templates/TemplatePreviewPage";
+import BrandPage from "@/features/brand/BrandPage";
 
-const EMPTY_KEYS = Object.keys(EMPTY_SCREENS) as EmptyScreenKey[];
+const EMPTY_ROUTES: EmptyScreenKey[] = ["campaigns", "contacts", "recipes", "reports", "settings"];
 
 export default function App() {
   return (
@@ -35,7 +38,10 @@ export default function App() {
             }
           >
             <Route index element={<HomePage />} />
-            {EMPTY_KEYS.map((key) => (
+            <Route path="templates" element={<TemplatesPage />} />
+            <Route path="templates/:templateId" element={<TemplatePreviewPage />} />
+            <Route path="brand" element={<BrandPage />} />
+            {EMPTY_ROUTES.map((key) => (
               <Route key={key} path={key} element={<EmptyScreenPage screen={key} />} />
             ))}
           </Route>

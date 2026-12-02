@@ -3,9 +3,11 @@ import logging
 from fastapi import APIRouter, FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
+from brand.router import router as brand_router
 from core.config import settings
 from core.public_config import router as config_router
 from core.supabase import close_client
+from templates.router import router as templates_router
 from workspace.router import router as workspace_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -22,6 +24,8 @@ async def health() -> dict[str, str]:
 
 api_router.include_router(config_router)
 api_router.include_router(workspace_router)
+api_router.include_router(brand_router)
+api_router.include_router(templates_router)
 app.include_router(api_router)
 
 app.add_middleware(
