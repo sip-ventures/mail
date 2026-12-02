@@ -15,6 +15,13 @@ Multi-tenant SaaS "Studio Mail": AI-chat email tool for artists (describe → dr
 - Home: prompt box + 4 suggestions; saves text in browser localStorage per workspace (cleared on sign-out); "AI drafting arrives next" card
 - Empty states for Campaigns, Templates, Contacts, Recipes, Reports, Brand, Settings
 
+## Implemented (2026-12-02) — PROMPT 2 Email engine
+- backend/email_engine: typed design_json schema (14 block types, safe URLs, unique ids), Theme (brand_profiles + KD Kaur defaults), deterministic HTML (table-based, 600px, stacking, preheader) + plain-text renderer; 17 unit tests (tests/test_renderer.py)
+- 3 system templates filled into existing rows via scripts/seed_system_templates.py (service role); "Collector thank you" and "Welcome" rows left empty and hidden
+- Wordmark PNGs (Great Vibes, 2x, on-dark gold / on-light dark) in workspace-assets/<ws>/brand/, regenerated on name/colour change; logo upload replaces it (logo_url stores storage path)
+- Frontend: Templates gallery with live thumbnails, preview page (Desktop / Mobile 375 / Plain text), Brand page (name, accent, soft bg, logo)
+- Param's workspace brand set to KD Kaur Gallery defaults
+
 ## Backlog
 - P0: AI drafting from templates (prompt → campaign draft); store prompts server-side (needs a table/grant decision from user)
 - P1: Editor (text, reorder sections, swap images via workspace-assets), contacts import, sending

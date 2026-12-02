@@ -1,16 +1,21 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiRequest } from "@/lib/api";
+import { useWorkspace } from "@/features/workspace/WorkspaceProvider";
 import type { Brand, BrandUpdate } from "@/features/brand/types";
 
-export const useBrand = () => useQuery({ queryKey: ["brand"], queryFn: () => apiGet<Brand>("/brand") });
+export const useBrand = () => {
+  const { id } = useWorkspace();
+  return useQuery({ queryKey: ["brand", id], queryFn: () => apiGet<Brand>("/brand") });
+};
 
 function useBrandMutation<V>(run: (vars: V) => Promise<Brand>) {
   const queryClient = useQueryClient();
+  const { id } = useWorkspace();
   return useMutation({
     mutationFn: run,
     onSuccess: (brand) => {
-      queryClient.setQueryData(["brand"], brand);
-      queryClient.invalidateQueries({ queryKey: ["template-preview"] });
+      queryClient.setQueryData(["brand", id], brand);
+      queryClient.invalidateQueries({ queryKey: ["template-preview", id] });
     },
   });
 }

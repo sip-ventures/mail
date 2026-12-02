@@ -31,7 +31,7 @@ export function LogoField({ brand }: { brand: Brand }) {
           {upload.isPending ? "Uploading…" : brand.logo_url ? "Replace logo" : "Upload logo"}
         </Button>
         {brand.logo_url && (
-          <Button type="button" variant="ghost" disabled={busy} onClick={() => remove.mutate(undefined)} data-testid="brand-logo-remove-button" className="rounded-full">
+          <Button type="button" variant="ghost" disabled={busy} onClick={() => remove.mutate(undefined, { onSuccess: () => toast.success("Back to your wordmark"), onError: (e) => toast.error(e.message) })} data-testid="brand-logo-remove-button" className="rounded-full">
             Use wordmark instead
           </Button>
         )}

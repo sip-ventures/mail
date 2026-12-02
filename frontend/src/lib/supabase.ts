@@ -2,9 +2,6 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 type PublicConfig = { supabase_url: string; supabase_anon_key: string };
 
-// Read before the client consumes the hash: only a real recovery link may set a new password.
-export const recoveryLinkOpened = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
-
 export let supabase: SupabaseClient;
 
 // The public anon key comes from the backend, so no Supabase key is baked into the browser bundle.

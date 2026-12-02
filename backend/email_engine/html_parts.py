@@ -36,11 +36,11 @@ def image(img: ImageFields, ctx: Ctx, max_width: int | None = None) -> str:
     radius = "border-radius:12px;" if img.rounded else ""
     if not img.url:
         box = (
-            f'<td width="{width}" height="{round(width * 0.66)}" align="center" valign="middle" bgcolor="{ctx.theme.soft}" '
-            f'style="width:{width}px;height:{round(width * 0.66)}px;background-color:{ctx.theme.soft};{radius}'
+            f'<td height="{round(width * 0.66)}" align="center" valign="middle" bgcolor="{ctx.theme.soft}" '
+            f'style="max-width:{width}px;height:{round(width * 0.66)}px;background-color:{ctx.theme.soft};{radius}'
             f'font-family:{ctx.theme.stack("body")};font-size:13px;color:{ctx.theme.text};">{esc(img.alt)}</td>'
         )
-        tag = table(f"<tr>{box}</tr>", ctx.align, str(width))
+        tag = table(f"<tr>{box}</tr>", ctx.align, "100%")
     else:
         tag = (
             f'<img src="{href(img.url, ctx.merge)}" alt="{esc(img.alt)}" width="{width}" class="sm-fluid" '
@@ -57,7 +57,7 @@ def caption(img: ImageFields, ctx: Ctx, width: int) -> str:
     style = f'font-family:{ctx.theme.stack("body")};font-size:12px;letter-spacing:1px;text-transform:uppercase;color:{ctx.body_ink};padding-top:10px;'
     left = f'<td align="left" style="{style}">{rich(img.caption or "", ctx.merge)}</td>'
     right = f'<td align="right" style="{style}">{rich(img.caption_right or "", ctx.merge)}</td>'
-    return table(f"<tr>{left}{right}</tr>", ctx.align, str(width))
+    return table(f"<tr>{left}{right}</tr>", ctx.align, "100%")
 
 
 def button(btn: ButtonFields, ctx: Ctx) -> str:
