@@ -17,7 +17,7 @@ export function PreviewTabs({ mode, onChange }: { mode: PreviewMode; onChange: (
           aria-selected={mode === id}
           onClick={() => onChange(id)}
           data-testid={`preview-tab-${id}`}
-          className={`rounded-full px-4 py-2 text-sm transition-colors ${mode === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          className={`rounded-full px-4 py-2 text-sm  ${mode === id ? "bg-primary text-primary-foreground" : "text-muted-foreground "}`}
         >
           {label}
         </button>

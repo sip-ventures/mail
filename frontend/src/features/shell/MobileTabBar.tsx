@@ -3,7 +3,7 @@ import { MOBILE_PRIMARY } from "@/features/shell/navItems";
 import { MoreSheet } from "@/features/shell/MoreSheet";
 
 const tabClass = (isActive: boolean) =>
-  `flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] transition-colors ${isActive ? "text-primary" : "text-muted-foreground"}`;
+  `flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px]  ${isActive ? "text-primary" : "text-muted-foreground"}`;
 
 export function MobileTabBar() {
   return (

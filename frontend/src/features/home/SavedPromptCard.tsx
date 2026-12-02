@@ -5,7 +5,7 @@ type Props = { saved: SavedPrompt; onEdit: () => void; onNew: () => void };
 
 export function SavedPromptCard({ saved, onEdit, onNew }: Props) {
   return (
-    <section data-testid="saved-prompt-card" className="fade-up rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <section data-testid="saved-prompt-card" className="rounded-2xl border border-border bg-card p-6 sm:p-8">
       <span data-testid="ai-drafting-badge" className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
         <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         AI drafting arrives next

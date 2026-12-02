@@ -1,4 +1,6 @@
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
+
+DISPLAY_FONTS = ("Cinzel", "Playfair Display", "Cormorant Garamond", "EB Garamond")
 
 
 @dataclass(frozen=True)
@@ -6,6 +8,13 @@ class LogoImage:
     url: str
     width: int
     height: int | None = None
+
+
+@dataclass(frozen=True)
+class SocialIcon:
+    network: str
+    url: str
+    icon_url: str
 
 
 @dataclass(frozen=True)
@@ -23,6 +32,7 @@ class Theme:
     logo_on_light: LogoImage | None = None
     sender_name: str | None = None
     mailing_address: str | None = None
+    social: tuple[SocialIcon, ...] = field(default_factory=tuple)
 
     def stack(self, role: str) -> str:
         if role == "body":
@@ -40,14 +50,17 @@ class Theme:
         return self.dark, (self.dark if surface == "primary" else self.text)
 
 
-def theme_from_brand(brand: dict, fallback_name: str) -> Theme:
+def theme_from_brand(brand: dict, extras: dict, fallback_name: str) -> Theme:
     base = Theme(brand_name=brand.get("display_name") or fallback_name)
+    display = extras.get("display_font")
     return replace(
         base,
         primary=brand.get("primary_color") or base.primary,
         soft=brand.get("secondary_color") or base.soft,
+        text=extras.get("text_color") or base.text,
         heading_font=brand.get("font_heading") or base.heading_font,
         body_font=brand.get("font_body") or base.body_font,
+        display_font=display if display in DISPLAY_FONTS else base.display_font,
         sender_name=brand.get("sender_name"),
         mailing_address=brand.get("mailing_address"),
     )

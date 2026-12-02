@@ -27,14 +27,14 @@ EVERY_BLOCK = [
     {"id": "b", "type": "bullet_list", "items": ["One", "Two"], "marker": "check"},
     {"id": "i", "type": "image", **IMG, "caption": "Left", "caption_right": "Right", "rounded": True},
     {"id": "btn", "type": "button", **BTN, "style": "outline"},
-    {"id": "s", "type": "split", "image": IMG, "image_position": "right", "image_backdrop": True,
+    {"id": "s", "type": "split", "image": IMG, "image_position": "right",
      "children": [{"id": "s-t", "type": "text", "text": "In split"}]},
     {"id": "g", "type": "image_grid", "images": [IMG, IMG, IMG]},
     {"id": "d", "type": "divider", "style": "dotted"},
     {"id": "sp", "type": "spacer", "height": 24},
     {"id": "q", "type": "quote", "text": "Light lives here", "attribution": "KD"},
-    {"id": "ev", "type": "event_details", "when": "May", "where": "Gallery", "access": "Tickets", "button": BTN},
-    {"id": "f", "type": "footer", "social": [{"network": "instagram", "url": "https://instagram.com/x"}], "mailing_address": "1 Art St"},
+    {"id": "ev", "type": "event_details", "date_start": "2027-05-13", "time": "10 am to 6 pm", "venue": "Gallery", "access": "Tickets", "button": BTN},
+    {"id": "f", "type": "footer", "note": "1 Art St"},
 ]
 
 
@@ -46,7 +46,7 @@ def test_every_block_type_renders_html_and_text():
     assert 'width="600"' in email.html
     assert "@media only screen and (max-width:620px)" in email.html
     assert "display:flex" not in email.html and "display:grid" not in email.html
-    for line in ("WORKS", "NEW", "TITLE", "✓ One", "[Image: Artwork]", "View: https://example.com", "When: May", "Unsubscribe: https://example.com/u/1"):
+    for line in ("WORKS", "NEW", "TITLE", "✓ One", "[Image: Artwork]", "View: https://example.com", "Thursday, May 13", "Unsubscribe: https://example.com/u/1"):
         assert line.upper() in email.text.upper()
 
 
@@ -65,12 +65,12 @@ def test_missing_image_renders_placeholder_with_alt_text():
 
 
 def test_very_long_text_is_kept_whole():
-    long = "word " * 590
+    long = "word " * 1190
     email = render(design({"id": "p", "type": "text", "text": long}), THEME)
     assert long.strip() in email.text
-    assert email.html.count("word") == 590
+    assert email.html.count("word") == 1190
     with pytest.raises(ValidationError):
-        design({"id": "p", "type": "text", "text": "x" * 3001})
+        design({"id": "p", "type": "text", "text": "x" * 6001})
 
 
 def test_merge_fields_fill_when_values_given_and_stay_otherwise():
@@ -104,19 +104,19 @@ def test_no_script_tags_or_unescaped_user_text():
         {"id": "p", "type": "text", "text": EVIL},
         {"id": "b", "type": "bullet_list", "items": [EVIL]},
         {"id": "i", "type": "image", "url": "https://cdn.test/a.jpg", "alt": EVIL, "caption": EVIL},
-        {"id": "btn", "type": "button", "label": EVIL[:60], "url": "https://example.com/?a=1&b=<x>"},
+        {"id": "btn", "type": "button", "label": EVIL[:24], "url": "https://example.com/?a=1&b=<x>"},
         {"id": "q", "type": "quote", "text": EVIL, "attribution": EVIL},
-        {"id": "ev", "type": "event_details", "when": EVIL, "where": EVIL, "access": EVIL, "button": BTN},
-        {"id": "f", "type": "footer", "note": EVIL, "sender_name": EVIL, "mailing_address": EVIL},
+        {"id": "ev", "type": "event_details", "date_start": "2027-05-13", "time": EVIL, "venue": EVIL, "access": EVIL, "button": BTN},
+        {"id": "f", "type": "footer", "note": EVIL},
     ]
-    email = render(design(*blocks, preview=EVIL), Theme(brand_name=EVIL), MERGE)
+    email = render(design(*blocks, preview=EVIL), Theme(brand_name=EVIL, sender_name=EVIL, mailing_address=EVIL), MERGE)
     for output in (email.html, email.text):
         assert "<script" not in output.lower()
         assert "<img src=x" not in output
     assert "&lt;script&gt;" in email.html
 
 
-@pytest.mark.parametrize("url", ["javascript:alert(1)", "data:text/html,hi", "ftp://x", ""])
+@pytest.mark.parametrize("url", ["javascript:alert(1)", "data:text/html,hi", "ftp://x", "http://plain.example", ""])
 def test_unsafe_urls_are_rejected(url):
     with pytest.raises(ValidationError):
         design({"id": "btn", "type": "button", "label": "Go", "url": url})

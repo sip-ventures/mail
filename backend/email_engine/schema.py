@@ -1,24 +1,28 @@
 import re
+from datetime import date
 from typing import Annotated, Literal, Union
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 MERGE_URL_FIELDS = ("{{unsubscribe_url}}",)
-_URL_RE = re.compile(r"^(https?://|mailto:)\S+$", re.IGNORECASE)
+_URL_RE = re.compile(r"^(https://|mailto:)\S+$", re.IGNORECASE)
+BUTTON_LABEL_MAX = 24
 
 
 def _check_url(value: str) -> str:
     value = value.strip()
     if value in MERGE_URL_FIELDS or _URL_RE.match(value):
         return value
-    raise ValueError("URL must start with https://, http:// or mailto:")
+    raise ValueError("Link must start with https:// or mailto:")
 
 
 SafeUrl = Annotated[str, AfterValidator(_check_url)]
 Surface = Literal["background", "soft", "dark", "primary"]
 Align = Literal["left", "center"]
+Shape = Literal["hero", "work", "banner"]
+SHAPE_RATIO: dict[str, float] = {"hero": 3 / 2, "work": 1.0, "banner": 2.0}
 ShortText = Annotated[str, Field(max_length=200)]
-LongText = Annotated[str, Field(max_length=3000)]
+LongText = Annotated[str, Field(max_length=6000)]
 
 
 class Strict(BaseModel):
@@ -31,24 +35,20 @@ class Link(Strict):
 
 
 class ButtonFields(Strict):
-    label: Annotated[str, Field(min_length=1, max_length=60)]
-    url: SafeUrl
+    label: Annotated[str, Field(min_length=1, max_length=BUTTON_LABEL_MAX)]
+    url: SafeUrl | None = None
     style: Literal["filled", "outline"] = "filled"
 
 
 class ImageFields(Strict):
     url: SafeUrl | None = None
     alt: Annotated[str, Field(min_length=1, max_length=200)]
+    shape: Shape = "work"
     link: SafeUrl | None = None
     caption: ShortText | None = None
     caption_right: ShortText | None = None
     rounded: bool = False
     width: Annotated[int, Field(ge=40, le=600)] | None = None
-
-
-class Social(Strict):
-    network: Literal["instagram", "facebook", "x", "tiktok", "youtube", "pinterest", "website"]
-    url: SafeUrl
 
 
 class BlockBase(Strict):
@@ -72,8 +72,6 @@ class HeadingBlock(BlockBase):
     type: Literal["heading"]
     level: Literal[1, 2] = 1
     text: ShortText
-    font: Literal["heading", "display"] = "heading"
-    weight: Literal["light", "regular", "bold"] = "regular"
     italic: bool = False
     uppercase: bool = False
 
@@ -81,7 +79,6 @@ class HeadingBlock(BlockBase):
 class TextBlock(BlockBase):
     type: Literal["text"]
     text: LongText
-    size: Literal["base", "small"] = "base"
 
 
 class BulletListBlock(BlockBase):
@@ -117,10 +114,18 @@ class QuoteBlock(BlockBase):
 
 class EventDetailsBlock(BlockBase):
     type: Literal["event_details"]
-    when: ShortText
-    where: ShortText
+    date_start: date
+    date_end: date | None = None
+    time: ShortText
+    venue: ShortText
     access: ShortText
     button: ButtonFields
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "EventDetailsBlock":
+        if self.date_end and self.date_end < self.date_start:
+            raise ValueError("End date must be on or after the start date")
+        return self
 
 
 StackBlock = Annotated[
@@ -133,7 +138,6 @@ class SplitBlock(BlockBase):
     type: Literal["split"]
     image: ImageFields
     image_position: Literal["left", "right"] = "left"
-    image_backdrop: bool = False
     children: Annotated[list[StackBlock], Field(min_length=1, max_length=8)]
 
 
@@ -145,9 +149,6 @@ class ImageGridBlock(BlockBase):
 
 class FooterBlock(BlockBase):
     type: Literal["footer"]
-    social: Annotated[list[Social], Field(max_length=6)] = []
-    sender_name: ShortText | None = None
-    mailing_address: ShortText | None = None
     note: ShortText | None = None
     unsubscribe_label: Annotated[str, Field(min_length=1, max_length=60)] = "Unsubscribe"
 
@@ -164,10 +165,15 @@ Block = Annotated[
 class Design(Strict):
     preview_text: Annotated[str, Field(max_length=200)] = ""
     blocks: Annotated[list[Block], Field(max_length=80)]
+    # "block_id.field" entries still holding sample content; shown in the app only, never in the email.
+    sample_fields: list[str] = []
+
+    def all_blocks(self) -> list:
+        return [x for b in self.blocks for x in ([b, *b.children] if isinstance(b, SplitBlock) else [b])]
 
     @model_validator(mode="after")
     def _unique_ids(self) -> "Design":
-        ids = [b.id for b in self.blocks] + [c.id for b in self.blocks if isinstance(b, SplitBlock) for c in b.children]
+        ids = [b.id for b in self.all_blocks()]
         if len(ids) != len(set(ids)):
             raise ValueError("Every block id must be unique")
         return self

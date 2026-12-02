@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "@/lib/api";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { apiGet, apiRequest } from "@/lib/api";
 import { useWorkspace } from "@/features/workspace/WorkspaceProvider";
-import type { TemplatePreview, TemplateSummary } from "@/features/templates/types";
+import type { ButtonOverrides, TemplatePreview, TemplateSummary } from "@/features/templates/types";
 
 // Keys include the workspace so one account never sees another account's cached previews.
 export const useTemplates = () => {
@@ -9,10 +9,12 @@ export const useTemplates = () => {
   return useQuery({ queryKey: ["templates", id], queryFn: () => apiGet<TemplateSummary[]>("/templates") });
 };
 
-export const useTemplatePreview = (templateId: string) => {
+export const useTemplatePreview = (templateId: string, buttons: ButtonOverrides = {}) => {
   const { id } = useWorkspace();
   return useQuery({
-    queryKey: ["template-preview", id, templateId],
-    queryFn: () => apiGet<TemplatePreview>(`/templates/${templateId}/preview`),
+    queryKey: ["template-preview", id, templateId, buttons],
+    queryFn: () => apiRequest<TemplatePreview>(`/templates/${templateId}/preview`, { method: "POST", json: { buttons } }),
+    placeholderData: keepPreviousData,
+    retry: false,
   });
 };

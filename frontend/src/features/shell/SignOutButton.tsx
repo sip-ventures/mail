@@ -15,7 +15,7 @@ export function SignOutButton({ testId }: { testId: string }) {
       type="button"
       onClick={onClick}
       data-testid={testId}
-      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground"
     >
       <LogOut className="h-4 w-4" strokeWidth={1.5} />
       Sign out

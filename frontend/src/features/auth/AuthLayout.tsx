@@ -17,7 +17,7 @@ export function AuthLayout({ eyebrow, title, subtitle, children, footer }: Props
         </div>
       </aside>
       <main className="flex items-center justify-center px-6 py-16 sm:px-12">
-        <div className="w-full max-w-md fade-up">
+        <div className="w-full max-w-md">
           <p className="font-serif text-xl text-foreground mb-14">Studio Mail</p>
           <p className="eyebrow mb-4">{eyebrow}</p>
           <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-[1.1]">{title}</h1>

@@ -27,7 +27,7 @@ export default function ForgotPasswordPage() {
       eyebrow="Password help"
       title="Reset your password"
       subtitle="Enter the email you signed up with and we'll send you a link to choose a new password."
-      footer={<Link to="/login" data-testid="forgot-back-to-login-link" className="text-primary hover:underline">Back to sign in</Link>}
+      footer={<Link to="/login" data-testid="forgot-back-to-login-link" className="text-primary underline">Back to sign in</Link>}
     >
       {sentTo ? (
         <FormMessage tone="info" testId="forgot-success-message">

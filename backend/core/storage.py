@@ -10,6 +10,14 @@ async def upload(token: str, path: str, data: bytes, content_type: str) -> None:
     response.raise_for_status()
 
 
+async def download(token: str, path: str) -> bytes | None:
+    response = await http_client.get(f"/storage/v1/object/authenticated/{BUCKET}/{path}", headers=user_headers(token))
+    if response.status_code in (400, 404):
+        return None
+    response.raise_for_status()
+    return response.content
+
+
 async def list_names(token: str, folder: str) -> list[str]:
     body = {"prefix": f"{folder}/", "limit": 200}
     response = await http_client.post(f"/storage/v1/object/list/{BUCKET}", headers=user_headers(token), json=body)

@@ -24,7 +24,7 @@ export default function HomePage() {
   }
 
   return (
-    <div data-testid="home-page" className="fade-up">
+    <div data-testid="home-page" className="">
       <p className="eyebrow">{firstName ? `Welcome, ${firstName}` : "Welcome"}</p>
       <h1 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05]">What do you want to send?</h1>
       <p className="mt-4 mb-10 max-w-xl text-base text-muted-foreground leading-relaxed">

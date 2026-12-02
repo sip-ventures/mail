@@ -1,29 +1,28 @@
 from email_engine.escaping import esc, href, rich
-from email_engine.html_parts import Ctx, button, table
+from email_engine.dates import format_date_range
+from email_engine.html_parts import BODY_PX, LABEL_PX, SECTION_PX, TITLE_PX, Ctx, button, table
 from email_engine import schema as s
 
 
 def eyebrow(b: s.EyebrowBlock, ctx: Ctx) -> str:
     return (
-        f'<p style="margin:0 0 12px;font-family:{ctx.theme.stack("body")};font-size:12px;font-weight:600;letter-spacing:3px;'
+        f'<p style="margin:0 0 12px;font-family:{ctx.theme.stack("body")};font-size:{LABEL_PX}px;font-weight:600;letter-spacing:3px;'
         f'text-transform:uppercase;color:{ctx.theme.primary};text-align:{ctx.align};">{rich(b.text, ctx.merge)}</p>'
     )
 
 
 def heading(b: s.HeadingBlock, ctx: Ctx) -> str:
-    size, line = (34, 42) if b.level == 1 else (26, 34)
-    weight = {"light": 300, "regular": 400, "bold": 700}[b.weight]
+    size = TITLE_PX if b.level == 1 else SECTION_PX
     extra = ("font-style:italic;" if b.italic else "") + ("text-transform:uppercase;letter-spacing:3px;" if b.uppercase else "")
     return (
-        f'<h{b.level} style="margin:0 0 16px;font-family:{ctx.theme.stack(b.font)};font-size:{size}px;line-height:{line}px;'
-        f'font-weight:{weight};color:{ctx.heading_ink};text-align:{ctx.align};{extra}">{rich(b.text, ctx.merge)}</h{b.level}>'
+        f'<h{b.level} style="margin:0 0 16px;font-family:{ctx.theme.stack("heading")};font-size:{size}px;line-height:{round(size * 1.25)}px;'
+        f'font-weight:{700 if b.level == 1 else 400};color:{ctx.heading_ink};text-align:{ctx.align};{extra}">{rich(b.text, ctx.merge)}</h{b.level}>'
     )
 
 
 def text(b: s.TextBlock, ctx: Ctx) -> str:
-    size, line = (16, 26) if b.size == "base" else (13, 20)
     return (
-        f'<p style="margin:0 0 16px;font-family:{ctx.theme.stack("body")};font-size:{size}px;line-height:{line}px;'
+        f'<p style="margin:0 0 16px;font-family:{ctx.theme.stack("body")};font-size:{BODY_PX}px;line-height:26px;'
         f'color:{ctx.body_ink};text-align:{ctx.align};">{rich(b.text, ctx.merge)}</p>'
     )
 
@@ -34,8 +33,8 @@ def bullet_list(b: s.BulletListBlock, ctx: Ctx) -> str:
     mark = "&#10003;" if b.marker == "check" else "&#8226;"
     rows = "".join(
         f'<tr><td width="24" valign="top" style="width:24px;padding:0 0 10px;font-family:{ctx.theme.stack("body")};'
-        f'font-size:16px;line-height:24px;color:{ctx.theme.primary};">{mark}</td>'
-        f'<td valign="top" style="padding:0 0 10px;font-family:{ctx.theme.stack("body")};font-size:16px;line-height:24px;'
+        f'font-size:{BODY_PX}px;line-height:24px;color:{ctx.theme.primary};">{mark}</td>'
+        f'<td valign="top" style="padding:0 0 10px;font-family:{ctx.theme.stack("body")};font-size:{BODY_PX}px;line-height:24px;'
         f'color:{ctx.body_ink};">{rich(item, ctx.merge)}</td></tr>'
         for item in b.items
     )
@@ -58,30 +57,33 @@ def button_block(b: s.ButtonBlock, ctx: Ctx) -> str:
 
 
 def event_details(b: s.EventDetailsBlock, ctx: Ctx) -> str:
-    label = f'font-family:{ctx.theme.stack("body")};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:{ctx.theme.primary};padding:12px 16px 2px 0;'
-    value = f'font-family:{ctx.theme.stack("heading")};font-size:19px;line-height:26px;color:{ctx.heading_ink};padding:0 0 12px;border-bottom:1px solid {ctx.theme.primary};'
-    rows = "".join(
-        f'<tr><td style="{label}">{name}</td></tr><tr><td style="{value}">{rich(val, ctx.merge)}</td></tr>'
-        for name, val in (("When", b.when), ("Where", b.where), ("Access", b.access))
+    label = f'font-family:{ctx.theme.stack("body")};font-size:{LABEL_PX}px;letter-spacing:2px;text-transform:uppercase;color:{ctx.theme.primary};padding:12px 0 2px;'
+    value = f'font-family:{ctx.theme.stack("body")};font-size:{BODY_PX}px;line-height:24px;color:{ctx.heading_ink};padding:0 0 2px;'
+    # Date and time always sit on separate lines.
+    when = f'<tr><td style="{value}">{esc(format_date_range(b.date_start, b.date_end))}</td></tr><tr><td style="{value}">{rich(b.time, ctx.merge)}</td></tr>'
+    rows = (
+        f'<tr><td style="{label}">When</td></tr>{when}'
+        f'<tr><td style="{label}">Where</td></tr><tr><td style="{value}">{rich(b.venue, ctx.merge)}</td></tr>'
+        f'<tr><td style="{label}">Access</td></tr><tr><td style="{value}">{rich(b.access, ctx.merge)}</td></tr>'
     )
-    return table(rows) + '<div style="height:12px;font-size:0;">&nbsp;</div>' + button(b.button, ctx)
+    return table(rows) + '<div style="height:16px;font-size:0;">&nbsp;</div>' + button(b.button, ctx)
 
 
 def quote(b: s.QuoteBlock, ctx: Ctx) -> str:
     who = (
-        f'<p style="margin:0;font-family:{ctx.theme.stack("body")};font-size:12px;letter-spacing:2px;text-transform:uppercase;'
+        f'<p style="margin:0;font-family:{ctx.theme.stack("body")};font-size:{LABEL_PX}px;letter-spacing:2px;text-transform:uppercase;'
         f'color:{ctx.theme.primary};text-align:{ctx.align};">{rich(b.attribution, ctx.merge)}</p>'
         if b.attribution else ""
     )
     return (
-        f'<p style="margin:0 0 20px;font-family:{ctx.theme.stack("display")};font-size:28px;line-height:40px;'
+        f'<p style="margin:0 0 20px;font-family:{ctx.theme.stack("display")};font-size:{SECTION_PX}px;line-height:34px;'
         f'color:{ctx.heading_ink};text-align:{ctx.align};">&ldquo;{rich(b.text, ctx.merge)}&rdquo;</p>{who}'
     )
 
 
 def link_list(links: list[s.Link], ctx: Ctx) -> str:
     return "&nbsp;&nbsp;&nbsp;".join(
-        f'<a href="{href(l.url, ctx.merge)}" target="_blank" style="font-family:{ctx.theme.stack("body")};font-size:12px;'
+        f'<a href="{href(l.url, ctx.merge)}" target="_blank" style="font-family:{ctx.theme.stack("body")};font-size:{LABEL_PX}px;'
         f'font-weight:600;letter-spacing:2px;text-transform:uppercase;color:{ctx.heading_ink};text-decoration:none;">{esc(l.label)}</a>'
         for l in links
     )

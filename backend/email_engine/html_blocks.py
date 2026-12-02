@@ -1,13 +1,16 @@
 from dataclasses import replace
 
 from email_engine.escaping import esc, href, rich
-from email_engine.html_parts import Ctx, image, table
+from email_engine.html_parts import LABEL_PX, SECTION_PX, Ctx, image, table
 from email_engine.html_stack import STACK, link_list, quote
 from email_engine import schema as s
 
-COL = 250
+IMG_COL = 234  # 45% of the 520px content width
+TXT_COL = 266  # 55%
+GRID_COL = 250
 GAP = 20
-SOCIAL_LABELS = {"instagram": "IG", "facebook": "FB", "x": "X", "tiktok": "TT", "youtube": "YT", "pinterest": "PI", "website": "WWW"}
+STAGGER = 40
+ICON_PX = 28
 
 
 def wordmark(ctx: Ctx) -> str:
@@ -15,7 +18,7 @@ def wordmark(ctx: Ctx) -> str:
     if logo is None:
         color = ctx.theme.primary if ctx.surface == "dark" else ctx.theme.dark
         return (
-            f'<p style="margin:0;font-family:{ctx.theme.stack("display")};font-size:28px;color:{color};text-align:{ctx.align};">'
+            f'<p style="margin:0;font-family:{ctx.theme.stack("display")};font-size:{SECTION_PX}px;color:{color};text-align:{ctx.align};">'
             f"{esc(ctx.theme.brand_name)}</p>"
         )
     height = f' height="{logo.height}"' if logo.height else ""
@@ -43,13 +46,10 @@ def stack(children: list, ctx: Ctx) -> str:
 
 
 def split(b: s.SplitBlock, ctx: Ctx) -> str:
-    col = replace(ctx, width=COL)
-    pic = image(b.image, col)
-    if b.image_backdrop:
-        pic = table(f'<tr><td bgcolor="{ctx.theme.primary}" style="background-color:{ctx.theme.primary};padding:0 16px 16px 0;">{pic}</td></tr>')
-    img_td = f'<td class="sm-stack" dir="ltr" width="{COL}" valign="middle" style="width:{COL}px;">{pic}</td>'
+    pic = image(b.image, replace(ctx, width=IMG_COL))
+    img_td = f'<td class="sm-stack" dir="ltr" width="{IMG_COL}" valign="top" style="width:{IMG_COL}px;">{pic}</td>'
     gap = f'<td class="sm-gap" width="{GAP}" style="width:{GAP}px;font-size:0;line-height:0;">&nbsp;</td>'
-    txt_td = f'<td class="sm-stack" dir="ltr" width="{COL}" valign="middle" style="width:{COL}px;">{stack(b.children, col)}</td>'
+    txt_td = f'<td class="sm-stack" dir="ltr" width="{TXT_COL}" valign="top" style="width:{TXT_COL}px;">{stack(b.children, replace(ctx, width=TXT_COL))}</td>'
     # Image comes first in source so it stacks on top on phones; dir="rtl" moves it right on desktop.
     direction = "rtl" if b.image_position == "right" else "ltr"
     return (
@@ -59,36 +59,34 @@ def split(b: s.SplitBlock, ctx: Ctx) -> str:
 
 
 def image_grid(b: s.ImageGridBlock, ctx: Ctx) -> str:
-    col = replace(ctx, width=COL)
+    col = replace(ctx, width=GRID_COL)
     columns = (b.images[0::2], b.images[1::2])
 
     def cell(images: list, offset: int) -> str:
-        pics = "".join(f'<div style="padding:0 0 {GAP}px;">{image(img, col)}</div>' for img in images)
-        return f'<td class="sm-stack" width="{COL}" valign="top" style="width:{COL}px;padding-top:{offset}px;">{pics}</td>'
+        pics = "".join(f'<div style="padding:0 0 {GAP}px;">{image(img.model_copy(update={"shape": "work", "width": GRID_COL}), col)}</div>' for img in images)
+        return f'<td class="sm-stack" width="{GRID_COL}" valign="top" style="width:{GRID_COL}px;padding-top:{offset}px;">{pics}</td>'
 
     gap = f'<td class="sm-gap" width="{GAP}" style="width:{GAP}px;font-size:0;">&nbsp;</td>'
-    return table(f"<tr>{cell(columns[0], 0)}{gap}{cell(columns[1], 48 if b.staggered else 0)}</tr>")
+    return table(f"<tr>{cell(columns[0], 0)}{gap}{cell(columns[1], STAGGER if b.staggered else 0)}</tr>")
 
 
 def footer(b: s.FooterBlock, ctx: Ctx) -> str:
     c = replace(ctx, align="center")
-    small = f'font-family:{ctx.theme.stack("body")};font-size:12px;line-height:20px;color:{ctx.body_ink};margin:0 0 6px;text-align:center;'
-    badges = "".join(
-        f'<td style="padding:0 4px;"><a href="{href(x.url, ctx.merge)}" target="_blank" style="display:inline-block;width:32px;'
-        f'height:32px;line-height:32px;border:1px solid {ctx.theme.primary};border-radius:16px;text-align:center;'
-        f'font-family:{ctx.theme.stack("body")};font-size:10px;font-weight:700;color:{ctx.theme.primary};text-decoration:none;">'
-        f"{SOCIAL_LABELS[x.network]}</a></td>"
-        for x in b.social
+    small = f'font-family:{ctx.theme.stack("body")};font-size:{LABEL_PX}px;line-height:20px;color:{ctx.body_ink};margin:0 0 6px;text-align:center;'
+    icons = "".join(
+        f'<td style="padding:0 6px;"><a href="{href(x.url, ctx.merge)}" target="_blank" style="text-decoration:none;">'
+        f'<img src="{esc(x.icon_url)}" alt="{esc(x.network.capitalize())}" width="{ICON_PX}" height="{ICON_PX}" style="display:block;width:{ICON_PX}px;height:{ICON_PX}px;border:0;"></a></td>'
+        for x in ctx.theme.social
     )
-    social = f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:20px auto;"><tr>{badges}</tr></table>' if b.social else '<div style="height:20px;"></div>'
-    sender = b.sender_name or ctx.theme.sender_name or ctx.theme.brand_name
-    address = b.mailing_address or ctx.theme.mailing_address
+    social = f'<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:20px auto;"><tr>{icons}</tr></table>' if icons else '<div style="height:20px;"></div>'
+    sender = ctx.theme.sender_name or ctx.theme.brand_name
+    address = ctx.theme.mailing_address
     lines = [f'<p style="{small}">{rich(sender, ctx.merge)}</p>']
     if address:
         lines.append(f'<p style="{small}">{rich(address, ctx.merge)}</p>')
     if b.note:
         lines.append(f'<p style="{small}">{rich(b.note, ctx.merge)}</p>')
-    unsub = f'<a href="{href("{{unsubscribe_url}}", ctx.merge)}" target="_blank" style="color:{ctx.theme.primary};text-decoration:underline;">{esc(b.unsubscribe_label)}</a>'
+    unsub = f'<a href="{href("{{unsubscribe_url}}", ctx.merge)}" data-unsubscribe="1" target="_blank" style="color:{ctx.theme.primary};text-decoration:underline;">{esc(b.unsubscribe_label)}</a>'
     lines.append(f'<p style="{small}">{unsub}</p>')
     return f'<div style="text-align:center;">{wordmark(c)}</div>{social}{"".join(lines)}'
 

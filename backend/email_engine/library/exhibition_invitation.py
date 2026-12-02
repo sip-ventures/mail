@@ -1,62 +1,57 @@
-from email_engine.library.sample_assets import BLOOM, LANDSCAPE, NEW_WORK_A, SITE, SOCIAL, STUDIO_PAINTING
-
-TICKETS = f"{SITE}/"
+from email_engine.library.sample_assets import BLOOM, LANDSCAPE, NEW_WORK_A, STUDIO_PAINTING
 
 EXHIBITION_INVITATION = {
-    "preview_text": "Four days, new work shown live, and subscriber-only tickets. Edit dates before sending.",
+    "preview_text": "Four days, new work shown live, and tickets just for subscribers.",
+    "sample_fields": ["details.date_start", "details.time", "details.venue", "details.access", "work-2-name.text"],
     "blocks": [
         {"id": "header", "type": "header", "surface": "dark", "layout": "center"},
         {"id": "hero-top", "type": "spacer", "surface": "soft", "height": 40},
         {
             "id": "hero", "type": "split", "surface": "soft", "image_position": "left",
-            "image": {"url": LANDSCAPE, "alt": "Painting in the studio, ready for the exhibition"},
+            "image": {"url": LANDSCAPE, "alt": "Painting in the studio, ready for the exhibition", "shape": "hero"},
             "children": [
-                {"id": "hero-title", "type": "heading", "level": 1, "weight": "bold", "text": "Four days. New work. You see it first."},
-                {"id": "hero-body", "type": "text", "text": "Dear {{first_name}}, I'm opening the gallery for four days, just for subscribers. You'll see my newest paintings live, before anyone else."},
-                {"id": "hero-cta", "type": "button", "label": "Get your ticket", "url": TICKETS, "style": "filled"},
+                {"id": "hero-title", "type": "heading", "level": 1, "text": "Four days of new work, seen first by you"},
+                {"id": "hero-body", "type": "text", "text": "Dear {{first_name}}, I'm opening the gallery for four days, just for subscribers, to show my newest paintings live before anyone else."},
+                {"id": "hero-cta", "type": "button", "label": "Get your ticket"},
             ],
         },
-        {"id": "intro-gap", "type": "spacer", "surface": "soft", "height": 48},
+        {"id": "hero-end", "type": "spacer", "surface": "soft", "height": 48},
         {"id": "details-title", "type": "heading", "surface": "soft", "align": "center", "level": 2, "text": "The exhibition"},
+        {"id": "details-intro", "type": "text", "surface": "soft", "align": "center", "text": "A small, unhurried show of new paintings. Tickets are limited, so every visit stays quiet and personal."},
         {
-            "id": "details", "type": "split", "surface": "soft", "image_position": "right",
-            "image": {"url": STUDIO_PAINTING, "alt": "New painting from the exhibition"},
+            "id": "details-row", "type": "split", "surface": "soft", "image_position": "right",
+            "image": {"url": STUDIO_PAINTING, "alt": "New painting from the exhibition", "shape": "work"},
             "children": [
-                {"id": "details-body", "type": "text", "text": "A small, unhurried show of new paintings, hung for a few days only. Tickets are limited, so every visit stays quiet and personal."},
-                {"id": "details-list", "type": "bullet_list", "items": [
-                    "When: Thu 14 – Sun 17 May 2027 (Edit dates)",
-                    "Where: KD Kaur Gallery (full address sent with your ticket)",
-                    "Access: Exclusive paid tickets, for subscribers only",
-                ]},
-                {"id": "details-cta", "type": "button", "label": "Book a subscriber ticket", "url": TICKETS, "style": "filled"},
+                {"id": "details", "type": "event_details", "date_start": "2027-05-13", "date_end": "2027-05-16",
+                 "time": "10 am to 6 pm", "venue": "KD Kaur Gallery studio", "access": "Paid tickets, for subscribers only",
+                 "button": {"label": "Book a ticket"}},
             ],
         },
-        {"id": "details-gap", "type": "spacer", "surface": "soft", "height": 24},
+        {"id": "details-end", "type": "spacer", "surface": "soft", "height": 32},
         {"id": "rule", "type": "divider", "surface": "soft", "style": "dotted"},
         {"id": "works-title", "type": "heading", "surface": "soft", "align": "center", "level": 2, "text": "Featured works"},
         {
             "id": "work-1", "type": "split", "surface": "soft", "image_position": "left",
-            "image": {"url": BLOOM, "alt": "Bloom of the Blue Hour, painting by KD Kaur", "link": SITE},
+            "image": {"url": BLOOM, "alt": "Bloom of the Blue Hour, painting by KD Kaur", "shape": "work"},
             "children": [
                 {"id": "work-1-name", "type": "heading", "level": 2, "italic": True, "text": "Bloom of the Blue Hour"},
                 {"id": "work-1-rule", "type": "divider", "style": "line", "short": True},
                 {"id": "work-1-body", "type": "text", "text": "Painted in the last light of the day, when every colour turns quietly blue."},
-                {"id": "work-1-cta", "type": "button", "label": "View work", "url": SITE, "style": "filled"},
+                {"id": "work-1-cta", "type": "button", "label": "View work"},
             ],
         },
         {"id": "works-gap", "type": "spacer", "surface": "soft", "height": 32},
         {
             "id": "work-2", "type": "split", "surface": "soft", "image_position": "right",
-            "image": {"url": NEW_WORK_A, "alt": "New painting, 2026, by KD Kaur", "link": SITE},
+            "image": {"url": NEW_WORK_A, "alt": "New painting by KD Kaur", "shape": "work"},
             "children": [
-                {"id": "work-2-name", "type": "heading", "level": 2, "italic": True, "text": "New work, 2026 (Edit title)"},
+                {"id": "work-2-name", "type": "heading", "level": 2, "italic": True, "text": "New work, 2026"},
                 {"id": "work-2-rule", "type": "divider", "style": "line", "short": True},
                 {"id": "work-2-body", "type": "text", "text": "Shown for the first time at the exhibition, and seen first by subscribers."},
-                {"id": "work-2-cta", "type": "button", "label": "View work", "url": SITE, "style": "filled"},
+                {"id": "work-2-cta", "type": "button", "label": "View work"},
             ],
         },
         {"id": "works-end", "type": "spacer", "surface": "soft", "height": 48},
-        {"id": "footer", "type": "footer", "surface": "dark", "social": SOCIAL,
-         "note": "You're receiving this because you subscribed to studio news."},
+        {"id": "footer", "type": "footer", "surface": "dark", "note": "You're receiving this because you subscribed to studio news."},
     ],
 }

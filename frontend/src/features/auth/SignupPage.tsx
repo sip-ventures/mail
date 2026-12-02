@@ -36,7 +36,7 @@ export default function SignupPage() {
       eyebrow="Create account"
       title="Open your studio"
       subtitle="Your workspace is created the moment you sign up. Verify your email to step inside."
-      footer={<>Already have an account? <Link to="/login" data-testid="signup-login-link" className="text-primary hover:underline">Sign in</Link></>}
+      footer={<>Already have an account? <Link to="/login" data-testid="signup-login-link" className="text-primary underline">Sign in</Link></>}
     >
       <form onSubmit={onSubmit} className="space-y-5" data-testid="signup-form">
         {error && <FormMessage tone="error" testId="signup-error">{error}</FormMessage>}

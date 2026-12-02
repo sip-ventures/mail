@@ -3,7 +3,7 @@ import { EMPTY_SCREENS, EmptyScreenKey } from "@/features/empty/emptyScreens";
 export default function EmptyScreenPage({ screen }: { screen: EmptyScreenKey }) {
   const { title, tag, heading, body, icon: Icon } = EMPTY_SCREENS[screen];
   return (
-    <div key={screen} className="fade-up">
+    <div key={screen} className="">
       <h1 className="font-serif text-4xl sm:text-5xl tracking-tight">{title}</h1>
       <section
         data-testid={`empty-state-${screen}`}

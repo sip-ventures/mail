@@ -1,29 +1,28 @@
-from email_engine.library.sample_assets import BLOOM, LANDSCAPE, NEW_WORK_A, NEW_WORK_B, SITE, SOCIAL, STUDIO_PAINTING
+from email_engine.library.sample_assets import BLOOM, LANDSCAPE, NEW_WORK_A, NEW_WORK_B, STUDIO_PAINTING
 
 STUDIO_UPDATE = {
     "preview_text": "What's on the easel this month, and a few works in progress.",
+    "sample_fields": ["feature.date_start", "feature.time", "feature.venue", "feature.access"],
     "blocks": [
         {"id": "header", "type": "header", "surface": "soft", "layout": "center"},
-        {"id": "eyebrow", "type": "eyebrow", "surface": "soft", "align": "center", "text": "Studio notes · May 2027 (Edit month)"},
-        {"id": "title", "type": "heading", "surface": "soft", "align": "center", "level": 1, "weight": "bold", "text": "What's on the easel this month"},
-        {"id": "cta", "type": "button", "surface": "soft", "align": "center", "label": "Visit the studio", "url": SITE},
+        {"id": "eyebrow", "type": "eyebrow", "surface": "soft", "align": "center", "text": "Studio notes"},
+        {"id": "title", "type": "heading", "surface": "soft", "align": "center", "level": 1, "text": "What's on the easel this month"},
+        {"id": "cta", "type": "button", "surface": "soft", "align": "center", "label": "Visit the studio"},
         {"id": "hero-gap", "type": "spacer", "surface": "soft", "height": 16},
-        {"id": "hero", "type": "image", "surface": "soft", "align": "center", "url": STUDIO_PAINTING, "alt": "Painting in progress on the easel", "rounded": True, "width": 420},
-        {"id": "hero-end", "type": "spacer", "surface": "soft", "height": 32},
+        {"id": "hero", "type": "image", "surface": "soft", "align": "center", "url": STUDIO_PAINTING, "alt": "Painting in progress on the easel", "shape": "hero", "rounded": True},
+        {"id": "hero-end", "type": "spacer", "surface": "soft", "height": 40},
         {"id": "news-gap", "type": "spacer", "height": 40},
         {
             "id": "news", "type": "split", "image_position": "right",
-            "image": {"url": BLOOM, "alt": "Finished painting from the studio", "rounded": True},
+            "image": {"url": BLOOM, "alt": "Finished painting from the studio", "shape": "work", "rounded": True},
             "children": [
                 {"id": "news-eyebrow", "type": "eyebrow", "text": "This month"},
                 {"id": "news-title", "type": "heading", "level": 2, "text": "A season of blue"},
                 {"id": "news-body", "type": "text", "text": "Hello {{first_name}}, here's a short look at what I've been painting and what's coming next."},
                 {"id": "news-list", "type": "bullet_list", "marker": "check", "items": [
-                    "Two new canvases finished",
-                    "Studio open day planned for June (Edit date)",
-                    "Prints of earlier work coming soon",
+                    "Two new canvases finished", "An open studio day in June", "Prints of earlier work coming soon",
                 ]},
-                {"id": "news-cta", "type": "button", "label": "Read the full update", "url": SITE},
+                {"id": "news-cta", "type": "button", "label": "Read more"},
             ],
         },
         {"id": "news-end", "type": "spacer", "height": 40},
@@ -39,17 +38,16 @@ STUDIO_UPDATE = {
         {"id": "wip-end", "type": "spacer", "surface": "soft", "height": 24},
         {"id": "feature-gap", "type": "spacer", "height": 48},
         {
-            "id": "feature", "type": "split", "image_position": "left", "image_backdrop": True,
-            "image": {"url": LANDSCAPE, "alt": "Paintings hung in the gallery"},
+            "id": "feature-row", "type": "split", "image_position": "left",
+            "image": {"url": LANDSCAPE, "alt": "Paintings hung in the gallery", "shape": "work", "rounded": True},
             "children": [
                 {"id": "feature-title", "type": "heading", "level": 2, "text": "Open studio day"},
-                {"id": "feature-meta", "type": "text", "size": "small", "text": "Saturday 14 June 2027 · 11am – 5pm (Edit date)"},
                 {"id": "feature-body", "type": "text", "text": "Come and see the new work, ask questions, and have a cup of tea in the studio."},
-                {"id": "feature-cta", "type": "button", "label": "Save the date", "url": SITE, "style": "outline"},
+                {"id": "feature", "type": "event_details", "date_start": "2027-06-12", "time": "11 am to 5 pm",
+                 "venue": "The studio", "access": "Free, everyone welcome", "button": {"label": "Save the date", "style": "outline"}},
             ],
         },
         {"id": "feature-end", "type": "spacer", "height": 48},
-        {"id": "footer", "type": "footer", "surface": "dark", "social": SOCIAL,
-         "note": "You're receiving this because you subscribed to studio news."},
+        {"id": "footer", "type": "footer", "surface": "dark", "note": "You're receiving this because you subscribed to studio news."},
     ],
 }

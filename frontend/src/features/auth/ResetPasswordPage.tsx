@@ -45,14 +45,14 @@ export default function ResetPasswordPage() {
       eyebrow="New password"
       title="Choose a new password"
       subtitle="Pick something at least 8 characters long that you don't use elsewhere."
-      footer={<Link to="/login" data-testid="reset-back-to-login-link" className="text-primary hover:underline">Back to sign in</Link>}
+      footer={<Link to="/login" data-testid="reset-back-to-login-link" className="text-primary underline">Back to sign in</Link>}
     >
       {!isRecoverySession(session) ? (
         <div className="space-y-5">
           <FormMessage tone="error" testId="reset-link-invalid">
             {linkError ?? "This reset link has expired or was already used."}
           </FormMessage>
-          <Link to="/forgot-password" data-testid="reset-request-new-link" className="text-sm text-primary hover:underline">Request a new link</Link>
+          <Link to="/forgot-password" data-testid="reset-request-new-link" className="text-sm text-primary underline">Request a new link</Link>
         </div>
       ) : (
         <form onSubmit={onSubmit} className="space-y-5" data-testid="reset-form">

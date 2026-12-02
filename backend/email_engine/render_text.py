@@ -1,6 +1,7 @@
 import re
 
 from email_engine import schema as s
+from email_engine.dates import format_date_range
 from email_engine.escaping import plain
 from email_engine.theme import Theme
 
@@ -17,7 +18,7 @@ def _image(img: s.ImageFields, m: Merge) -> list[str]:
 
 
 def _button(btn: s.ButtonFields, m: Merge) -> list[str]:
-    return [f"{plain(btn.label, m)}: {plain(btn.url, m)}"]
+    return [f"{plain(btn.label, m)}: {plain(btn.url, m)}" if btn.url else plain(btn.label, m)]
 
 
 def _block(b, theme: Theme, m: Merge) -> list[str]:
@@ -50,11 +51,12 @@ def _block(b, theme: Theme, m: Merge) -> list[str]:
             who = f" — {plain(b.attribution, m)}" if b.attribution else ""
             return [f"“{plain(b.text, m)}”{who}"]
         case "event_details":
-            return [f"When: {plain(b.when, m)}", f"Where: {plain(b.where, m)}", f"Access: {plain(b.access, m)}", *_button(b.button, m)]
+            when = format_date_range(b.date_start, b.date_end)
+            return ["When:", when, plain(b.time, m), f"Where: {plain(b.venue, m)}", f"Access: {plain(b.access, m)}", *_button(b.button, m)]
         case "footer":
-            lines = [b.sender_name or theme.sender_name or theme.brand_name]
-            lines += [x for x in (b.mailing_address or theme.mailing_address, b.note) if x]
-            lines += [f"{x.network.capitalize()}: {x.url}" for x in b.social]
+            lines = [theme.sender_name or theme.brand_name]
+            lines += [x for x in (theme.mailing_address, b.note) if x]
+            lines += [f"{x.network.capitalize()}: {x.url}" for x in theme.social]
             lines.append(f"{b.unsubscribe_label}: {plain('{{unsubscribe_url}}', m)}")
             return [plain(line, m) for line in lines]
     raise ValueError(f"Unknown block type {b.type}")

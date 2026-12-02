@@ -16,7 +16,7 @@ export function PromptBox({ value, onChange, onSave }: Props) {
     <form
       onSubmit={onSubmit}
       data-testid="home-prompt-form"
-      className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-colors focus-within:border-foreground/40"
+      className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-[0_1px_0_rgba(28,25,23,0.04)] focus-within:border-foreground/40"
     >
       <label htmlFor="home-prompt" className="sr-only">What do you want to send?</label>
       <textarea

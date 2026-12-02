@@ -7,7 +7,7 @@ from email_engine.theme import Theme
 WIDTH = 600
 INNER = 520
 
-_FONTS = "https://fonts.googleapis.com/css2?family=Cinzel&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap"
+_FONTS = "https://fonts.googleapis.com/css2?family=Cinzel&family=Playfair+Display&family=Cormorant+Garamond&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap"
 
 _STYLE = """
 body{margin:0;padding:0;-webkit-text-size-adjust:100%;}

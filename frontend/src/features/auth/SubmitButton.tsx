@@ -8,7 +8,7 @@ export function SubmitButton({ busy, label, testId }: Props) {
       type="submit"
       disabled={busy}
       data-testid={testId}
-      className="h-12 w-full rounded-full text-base transition-colors"
+      className="h-12 w-full rounded-full text-base"
     >
       {busy ? "One moment…" : label}
     </Button>

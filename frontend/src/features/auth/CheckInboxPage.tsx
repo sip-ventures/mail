@@ -30,7 +30,7 @@ export default function CheckInboxPage() {
       eyebrow="Verify your email"
       title="Check your inbox"
       subtitle={email ? `We sent a verification link to ${email}. Open it to activate your studio.` : "Open the verification link we emailed you to activate your studio."}
-      footer={<>Verified already? <Link to="/login" data-testid="check-inbox-login-link" className="text-primary hover:underline">Sign in</Link></>}
+      footer={<>Verified already? <Link to="/login" data-testid="check-inbox-login-link" className="text-primary underline">Sign in</Link></>}
     >
       <div className="space-y-5" data-testid="check-inbox-panel">
         {message && <FormMessage tone={message.tone} testId="check-inbox-message">{message.text}</FormMessage>}

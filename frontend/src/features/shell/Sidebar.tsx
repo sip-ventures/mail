@@ -20,8 +20,8 @@ export function Sidebar() {
             end={path === "/"}
             data-testid={`desktop-nav-${id}`}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                isActive ? "bg-primary/10 text-primary" : "text-foreground/70 hover:bg-secondary hover:text-foreground"
+              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm  ${
+                isActive ? "bg-primary/10 text-primary" : "text-foreground/70  "
               }`
             }
           >

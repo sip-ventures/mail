@@ -27,7 +27,7 @@ export function MoreSheet({ triggerClass }: { triggerClass: string }) {
               onClick={() => setOpen(false)}
               data-testid={`mobile-more-${id}`}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl border px-4 py-4 text-sm transition-colors ${
+                `flex items-center gap-3 rounded-xl border px-4 py-4 text-sm  ${
                   isActive ? "border-primary/40 bg-primary/5 text-primary" : "border-border bg-card"
                 }`
               }
