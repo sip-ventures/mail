@@ -22,6 +22,9 @@ export type BrandSettings = {
   social: Record<Network, string | null>;
 };
 
+/** Payload sent to PUT /brand. Same shape as the editable settings. */
+export type BrandUpdate = BrandSettings;
+
 export type Brand = BrandSettings & {
   logo_url: string | null;
   wordmark_on_dark_url: string | null;
