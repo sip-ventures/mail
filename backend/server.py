@@ -4,6 +4,7 @@ from fastapi import APIRouter, FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from core.config import settings
+from core.public_config import router as config_router
 from core.supabase import close_client
 from workspace.router import router as workspace_router
 
@@ -19,6 +20,7 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+api_router.include_router(config_router)
 api_router.include_router(workspace_router)
 app.include_router(api_router)
 

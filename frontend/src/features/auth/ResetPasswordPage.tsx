@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { supabase } from "@/lib/supabase";
+import { recoveryLinkOpened, supabase } from "@/lib/supabase";
 import { readLinkError } from "@/lib/linkError";
 import { FullPageLoader } from "@/components/FullPageLoader";
 import { useAuth } from "@/features/auth/AuthProvider";
@@ -46,7 +46,7 @@ export default function ResetPasswordPage() {
       subtitle="Pick something at least 8 characters long that you don't use elsewhere."
       footer={<Link to="/login" data-testid="reset-back-to-login-link" className="text-primary hover:underline">Back to sign in</Link>}
     >
-      {!session ? (
+      {!session || !recoveryLinkOpened ? (
         <div className="space-y-5">
           <FormMessage tone="error" testId="reset-link-invalid">
             {linkError ?? "This reset link has expired or was already used."}

@@ -3,7 +3,14 @@ import { useState } from "react";
 export type SavedPrompt = { text: string; savedAt: string };
 
 // Stored per workspace in this browser; the schema has no prompt table yet.
-const storageKey = (workspaceId: string) => `studio-mail:prompt:${workspaceId}`;
+const PREFIX = "studio-mail:prompt:";
+const storageKey = (workspaceId: string) => `${PREFIX}${workspaceId}`;
+
+export function clearSavedPrompts(): void {
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith(PREFIX))
+    .forEach((key) => localStorage.removeItem(key));
+}
 
 function read(workspaceId: string): SavedPrompt | null {
   const raw = localStorage.getItem(storageKey(workspaceId));

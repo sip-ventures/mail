@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { FullPageLoader } from "@/components/FullPageLoader";
 import { apiGet } from "@/lib/api";
-import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { signOut } from "@/features/auth/signOut";
 
 export type Workspace = { id: string; name: string; role: string; email: string; full_name: string | null };
 
@@ -22,7 +22,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         <p className="text-muted-foreground max-w-sm">{query.error.message}</p>
         <div className="flex gap-3">
           <Button onClick={() => query.refetch()} data-testid="workspace-retry-button" className="rounded-full">Try again</Button>
-          <Button variant="outline" onClick={() => supabase.auth.signOut()} data-testid="workspace-signout-button" className="rounded-full">Sign out</Button>
+          <Button variant="outline" onClick={signOut} data-testid="workspace-signout-button" className="rounded-full">Sign out</Button>
         </div>
       </div>
     );
