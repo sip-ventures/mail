@@ -1,0 +1,289 @@
+{
+  "project_name": "Studio Mail",
+  "archetype": "Organic, Archival & Gallery Minimalist (Atelier Edition)",
+  "design_philosophy": "A calm, gallery-like digital studio crafted for artists, gallerists, and independent makers. Reject loud AI gradients, electric purples, and generic SaaS chrome. Instead, treat the interface like a curated exhibition catalog: warm linen paper surfaces, sharp subtle hairline borders (1px tinted bone), disciplined editorial serif headings (Newsreader/Cormorant/Playfair feel), high-legibility crisp sans body, and a solitary grounding accent: terracotta sienna (#C05638 / #A34226) reserved strictly for key intentions and primary actions.",
+  "theme_strategy": {
+    "default_mode": "light",
+    "light_palette": {
+      "bg_canvas": "#FAF8F5",
+      "bg_surface": "#F4EFEA",
+      "bg_card": "#FFFFFF",
+      "bg_card_subtle": "#F7F4F0",
+      "text_primary": "#1C1917",
+      "text_secondary": "#57534E",
+      "text_muted": "#857F77",
+      "border_default": "#E7E2DB",
+      "border_subtle": "#EFECE6",
+      "accent_primary": "#A84325",
+      "accent_hover": "#8C341B",
+      "accent_subtle_bg": "#F9ECE7",
+      "accent_subtle_border": "#F0D2C8"
+    },
+    "dark_mode": {
+      "bg_canvas": "#141312",
+      "bg_surface": "#1C1A18",
+      "bg_card": "#23201D",
+      "border_default": "#332F2A",
+      "text_primary": "#F7F5F2",
+      "text_secondary": "#A8A29E"
+    }
+  },
+  "typography": {
+    "heading_font_family": "Playfair Display, Cormorant Garamond, Newsreader, Georgia, serif",
+    "body_font_family": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "mono_font_family": "JetBrains Mono, Menlo, monospace",
+    "hierarchy": {
+      "h1_hero": "font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-stone-900 leading-[1.15]",
+      "h2_section": "font-serif text-2xl sm:text-3xl font-medium tracking-tight text-stone-900 leading-snug",
+      "h3_card": "font-serif text-xl sm:text-2xl font-normal text-stone-900",
+      "eyebrow_label": "font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-stone-500 font-medium",
+      "body_lead": "text-base sm:text-lg text-stone-600 leading-relaxed font-light",
+      "body_base": "text-sm sm:text-base text-stone-700 leading-relaxed",
+      "caption": "text-xs text-stone-500 font-normal"
+    }
+  },
+  "layout_architecture": {
+    "desktop": {
+      "structure": "Sidebar + Main Content Area with fluid canvas",
+      "sidebar_width": "w-64 (256px)",
+      "sidebar_style": "Fixed left column, warm bone linen background (#FAF8F5), hairline right border (#E7E2DB), studio workspace selector at top with subtle avatar & badge, 8 primary navigation links with soft terracotta highlight on active state, bottom profile & tenant switch trigger",
+      "navigation_items": [
+        {"id": "home", "label": "Home", "icon": "Compass", "path": "/"},
+        {"id": "campaigns", "label": "Campaigns", "icon": "Send", "path": "/campaigns"},
+        {"id": "templates", "label": "Templates", "icon": "LayoutTemplate", "path": "/templates"},
+        {"id": "contacts", "label": "Contacts", "icon": "Users", "path": "/contacts"},
+        {"id": "recipes", "label": "Recipes", "icon": "Sparkles", "path": "/recipes"},
+        {"id": "reports", "label": "Reports", "icon": "BarChart3", "path": "/reports"},
+        {"id": "brand", "label": "Brand", "icon": "Palette", "path": "/brand"},
+        {"id": "settings", "label": "Settings", "icon": "Settings", "path": "/settings"}
+      ]
+    },
+    "mobile": {
+      "structure": "Top studio header + fluid canvas + bottom fixed tab bar (4 primary items + 1 'More' trigger)",
+      "bottom_bar_strategy": {
+        "visible_tabs": [
+          {"id": "home", "label": "Home", "icon": "Compass"},
+          {"id": "campaigns", "label": "Campaigns", "icon": "Send"},
+          {"id": "templates", "label": "Templates", "icon": "LayoutTemplate"},
+          {"id": "contacts", "label": "Contacts", "icon": "Users"}
+        ],
+        "more_trigger": {
+          "id": "more",
+          "label": "Studio",
+          "icon": "Menu",
+          "sheet_items": [
+            {"id": "recipes", "label": "Recipes & Prompts", "desc": "Curated email structures for solo exhibitions and print drops", "icon": "Sparkles"},
+            {"id": "reports", "label": "Reports & Insights", "desc": "Collector engagement and readership metrics", "icon": "BarChart3"},
+            {"id": "brand", "label": "Brand Voice & Palette", "desc": "Artist statement, signature typography, and header logos", "icon": "Palette"},
+            {"id": "settings", "label": "Studio Settings", "desc": "Tenant domains, member permissions, and billing", "icon": "Settings"}
+          ]
+        }
+      }
+    }
+  },
+  "auth_experience": {
+    "philosophy": "Split-screen gallery layout on desktop (50% warm editorial canvas with artwork sculpture & quote, 50% serene auth container). On mobile: clean centered card with studio watermark.",
+    "views": [
+      {
+        "id": "login",
+        "title": "Welcome back to your atelier",
+        "subtitle": "Sign in to draft studio announcements and reach your patrons.",
+        "fields": ["email", "password", "remember_me"],
+        "links": ["Forgot password?", "Don't have a studio account? Register"]
+      },
+      {
+        "id": "signup",
+        "title": "Establish your Studio Mail",
+        "subtitle": "A peaceful dispatch workspace for artists, sculptors, and gallerists.",
+        "fields": ["studio_name", "full_name", "email", "password"],
+        "links": ["Already have an account? Sign in"]
+      },
+      {
+        "id": "forgot",
+        "title": "Recover studio access",
+        "subtitle": "Enter your verified studio email. We will dispatch a recovery pass.",
+        "fields": ["email"],
+        "links": ["Back to login"]
+      },
+      {
+        "id": "reset",
+        "title": "Create a new studio keyphrase",
+        "subtitle": "Choose a secure password to protect your collector correspondence.",
+        "fields": ["new_password", "confirm_password"],
+        "links": ["Back to login"]
+      },
+      {
+        "id": "verify",
+        "title": "Check your studio inbox",
+        "subtitle": "We sent a 6-digit verification code to your email. Confirm your address to activate your gallery dispatch.",
+        "features": ["OTP input cells or 1-click confirmation simulator", "Resend verification dispatch countdown", "Change email link"]
+      }
+    ]
+  },
+  "home_screen_architecture": {
+    "header": {
+      "workspace_badge": "Ceramics & Bronze Studio • Editions",
+      "title": "What do you want to send?",
+      "subtitle": "Describe your exhibition, print drop, or private studio view in plain words. Studio Mail crafts the structure, tone, and image placeholders."
+    },
+    "prompt_box": {
+      "placeholder": "e.g., An intimate invitation to my upcoming solo ceramics showcase at Gallery No. 4, noting that RSVP is limited to 40 collectors...",
+      "min_height": "min-h-[160px]",
+      "styling": "border border-stone-300 focus-within:border-stone-800 bg-white rounded-xl p-5 shadow-sm transition-all duration-200",
+      "controls": {
+        "tone_selector": ["Curator / Archival", "Warm & Personal", "Editorial Minimalist", "Press Release"],
+        "submit_button": "Save & Prepare Draft"
+      }
+    },
+    "suggested_actions": [
+      {
+        "id": "solo_exhibition",
+        "title": "Solo Exhibition Invitation",
+        "prompt": "An invitation to collectors for my spring solo exhibition 'Quiet Vessels' opening April 12th. Include preview hours, private RSVP, and link to catalog PDF.",
+        "category": "Exhibition"
+      },
+      {
+        "id": "print_release",
+        "title": "Limited Print Drop Notice",
+        "prompt": "Announce a 48-hour release of 25 hand-pulled archival serigraph prints. Emphasize numbered certificate of authenticity and worldwide insured freight.",
+        "category": "Collector Drop"
+      },
+      {
+        "id": "studio_journal",
+        "title": "Monthly Studio Journal",
+        "prompt": "A reflective note to patrons sharing work-in-progress clay studies from this week, a quote that inspired the series, and an invitation to studio open days.",
+        "category": "Dispatch"
+      },
+      {
+        "id": "private_catalog",
+        "title": "Private Collector Acquisition Sheet",
+        "prompt": "A discreet note presenting 6 newly completed oil and plaster works to patron tier members before general gallery release, with pricing on request.",
+        "category": "Private Viewing"
+      }
+    ],
+    "saved_state_feedback": {
+      "title": "Draft prompt registered in your atelier",
+      "badge": "AI Drafting Arrives Next",
+      "explanation": "Your narrative request has been recorded. The generative layout engine will compile typography, section order, and artwork slots in the upcoming release.",
+      "action": "Edit Prompt or Create Another"
+    }
+  },
+  "empty_states_spec": {
+    "design_pattern": "No generic empty text. Each screen features an archival serial tag (e.g. 'REF / CMP-00'), an evocative line-art / architectural icon, a respectful artist-centered description, and a primary trigger.",
+    "screens": {
+      "campaigns": {
+        "tag": "ARCHIVE / 001",
+        "title": "No dispatches sent yet",
+        "description": "When you broadcast exhibition notices or collector dispatches, their delivery records and open rates will rest here.",
+        "primary_action": "Compose New Dispatch",
+        "secondary_action": "Browse Campaign Archive"
+      },
+      "templates": {
+        "tag": "FOLIO / TPL",
+        "title": "Template catalog is empty",
+        "description": "Curate bespoke layouts tailored to your gallery identity: vernissage invites, catalog price lists, and atelier journals.",
+        "primary_action": "Create Custom Layout",
+        "secondary_action": "Import Gallery Standard"
+      },
+      "contacts": {
+        "tag": "DIRECTORY / PATRONS",
+        "title": "Patron directory awaits your circle",
+        "description": "Organize art collectors, press critics, museum registrars, and private patrons by acquisition tiers and interests.",
+        "primary_action": "Add First Contact",
+        "secondary_action": "Import CSV / vCard"
+      },
+      "recipes": {
+        "tag": "ATELIER / FORMULAE",
+        "title": "No custom recipes created",
+        "description": "Recipes allow you to save repeated dispatch patterns—such as VIP vernissage protocols and collector follow-ups.",
+        "primary_action": "Craft a Recipe",
+        "secondary_action": "View Studio Presets"
+      },
+      "reports": {
+        "tag": "DISPATCH / METRICS",
+        "title": "Quiet analytics canvas",
+        "description": "Once your invitations depart, readership telemetry, image view heatmaps, and RSVP clicks will populate this board.",
+        "primary_action": "Send Test Dispatch",
+        "secondary_action": "View Sample Report"
+      },
+      "brand": {
+        "tag": "SIGNATURE / IDENTITY",
+        "title": "Establish your studio signature",
+        "description": "Define your gallery logo mark, signature typography, artist statement watermark, and custom footer colophon.",
+        "primary_action": "Configure Studio Identity",
+        "secondary_action": "Upload Press Assets"
+      },
+      "settings": {
+        "tag": "PREFERENCES / CORE",
+        "title": "Studio workspace settings",
+        "description": "Manage multi-tenant permissions, custom sender email domain (e.g. studio@yourname.com), and billing tiers.",
+        "primary_action": "Manage Tenant Profile",
+        "secondary_action": "Invite Collaborator"
+      }
+    }
+  },
+  "image_urls": {
+    "auth_sculpture_artwork": {
+      "category": "auth_side_visual",
+      "url": "https://images.unsplash.com/photo-1747191092806-c7da11881986?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxjZXJhbWljJTIwc2N1bHB0dXJlJTIwYXJ0JTIwZXhoaWJpdGlvbnxlbnwwfHx8fDE3OTYxODc1NzB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Hand-sculpted clay bust profile on calm museum-grey pedestal — authentic handmade studio artistry for auth hero side",
+      "credit": "Unsplash artist showcase"
+    },
+    "gallery_interior_subtle": {
+      "category": "gallery_ambience",
+      "url": "https://images.unsplash.com/photo-1578163678052-eef169544f75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxjZXJhbWljJTIwc2N1bHB0dXJlJTIwYXJ0JTIwZXhoaWJpdGlvbnxlbnwwfHx8fDE3OTYxODc1NzB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Quiet sunlit sculpture gallery with pedestals and tranquil air",
+      "credit": "Unsplash museum exhibition"
+    }
+  },
+  "testing_attributes_contract": {
+    "auth": {
+      "login_email_input": "data-testid=\"login-email-input\"",
+      "login_password_input": "data-testid=\"login-password-input\"",
+      "login_submit_button": "data-testid=\"login-submit-button\"",
+      "signup_studio_input": "data-testid=\"signup-studio-name-input\"",
+      "signup_name_input": "data-testid=\"signup-name-input\"",
+      "signup_email_input": "data-testid=\"signup-email-input\"",
+      "signup_password_input": "data-testid=\"signup-password-input\"",
+      "signup_submit_button": "data-testid=\"signup-submit-button\"",
+      "forgot_email_input": "data-testid=\"forgot-email-input\"",
+      "forgot_submit_button": "data-testid=\"forgot-submit-button\"",
+      "reset_password_input": "data-testid=\"reset-password-input\"",
+      "reset_confirm_input": "data-testid=\"reset-confirm-input\"",
+      "reset_submit_button": "data-testid=\"reset-submit-button\"",
+      "verify_otp_input": "data-testid=\"verify-otp-input\"",
+      "verify_submit_button": "data-testid=\"verify-submit-button\"",
+      "verify_resend_button": "data-testid=\"verify-resend-button\""
+    },
+    "navigation": {
+      "workspace_badge": "data-testid=\"workspace-name-display\"",
+      "tenant_dropdown_trigger": "data-testid=\"tenant-dropdown-trigger\"",
+      "desktop_nav_item": "data-testid=\"desktop-nav-${id}\"",
+      "mobile_tab_item": "data-testid=\"mobile-tab-${id}\"",
+      "mobile_more_trigger": "data-testid=\"mobile-more-trigger\"",
+      "mobile_more_sheet": "data-testid=\"mobile-more-sheet\"",
+      "logout_button": "data-testid=\"auth-logout-button\""
+    },
+    "home_prompt": {
+      "prompt_textarea": "data-testid=\"home-prompt-textarea\"",
+      "prompt_submit_button": "data-testid=\"home-prompt-submit-button\"",
+      "suggested_action_card": "data-testid=\"suggested-action-${id}\"",
+      "saved_prompt_card": "data-testid=\"saved-prompt-card\"",
+      "ai_next_badge": "data-testid=\"ai-drafting-badge\"",
+      "new_prompt_button": "data-testid=\"new-prompt-button\""
+    },
+    "empty_states": {
+      "container": "data-testid=\"empty-state-${screen}\"",
+      "primary_action": "data-testid=\"empty-state-primary-${screen}\"",
+      "secondary_action": "data-testid=\"empty-state-secondary-${screen}\""
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use standard JavaScript (.js / .jsx) with Tailwind classes and Lucide icons.",
+    "Inject Playfair Display or Cormorant Garamond via Google Fonts in index.html to guarantee luxurious serif titles.",
+    "Implement auth state toggling in a cohesive, fully functioning prototype (Sign up -> Check inbox verification -> Login -> App Shell -> Logout).",
+    "On Mobile, render exactly 4 items in the bottom tab bar (Home, Campaigns, Templates, Contacts) + a 5th 'Studio / More' tab that opens a clean bottom drawer with Recipes, Reports, Brand, Settings.",
+    "In the Home prompt box, provide quick-click suggested action chips or cards. When clicked or submitted, persist the text to local state and show the calm 'AI drafting arrives next' acknowledgement with action to write another or edit.",
+    "Provide high-fidelity mock modals or drawers for empty state actions (e.g. 'Add First Contact' opens a calm drawer to add a patron name and tier) so the app feels robust, complete, and responsive."
+  ]
+}
